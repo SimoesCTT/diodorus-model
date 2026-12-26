@@ -51,7 +51,7 @@ The easy way is the **Diodorus CLI**: point it at a PDF or photo and
 get Markdown back. Free demo: one file at a time, 3 files a day, first
 3 pages, English. **Diodorus Pro US$9/month** for batch folders,
 unlimited pages, JSON/CSV export, the high-accuracy tier, the vision
-engine and every language. Email amexsimoes@gmail.com to subscribe.
+engine and every language. **Subscribe to Diodorus Pro (US$9/month):** [Stripe checkout](https://buy.stripe.com/bJe3co42r7G10xj0nhbbG0B) or [Payhip](https://payhip.com/b/BoiKl). Your monthly unlock code is emailed after payment.
 No refunds.
 
 Developers may use the weights under Apache 2.0, including
