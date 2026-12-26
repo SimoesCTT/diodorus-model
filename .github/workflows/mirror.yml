@@ -1,0 +1,37 @@
+name: Mirror model weights to release
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch light-tier weights from upstream hub
+        run: |
+          mkdir -p dist
+          for model in PP-OCRv5_mobile_det en_PP-OCRv5_mobile_rec PP-OCRv5_mobile_rec; do
+            mkdir -p "weights/$model"
+            for f in inference.json inference.pdiparams inference.yml config.json; do
+              curl -L --fail -o "weights/$model/$f" \
+                "https://huggingface.co/PaddlePaddle/$model/resolve/main/$f"
+            done
+          done
+          cp LICENSE ATTRIBUTION.md dist/
+          (cd weights && zip -r ../dist/diodorus-light-weights.zip .)
+          cd dist && sha256sum * | tee SHA256SUMS.txt && ls -lh
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*
+          body: |
+            Diodorus OCR Model v1.0 — light-tier detection and recognition weights, Apache 2.0.
+            diodorus-light-weights.zip holds the detection model and the English and
+            multilingual recognition models (inference files, unmodified), with
+            checksums in SHA256SUMS.txt. Upstream attribution in ATTRIBUTION.md.
+            Use it with Diodorus: https://github.com/SimoesCTT/diodorus-ocr
+            Free demo; Pro US$9/month for batch, JSON/CSV, high-accuracy tier,
+            vision engine and every language. Support amexsimoes@gmail.com. No refunds.

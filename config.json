@@ -1,0 +1,34 @@
+{
+  "name": "Diodorus OCR Model",
+  "version": "1.0.0",
+  "licence": "Apache-2.0",
+  "tiers": {
+    "light": {
+      "detection": "PP-OCRv5_mobile_det",
+      "detection_size_mb": 4.7,
+      "detection_hmean": 79.0,
+      "recognition_english": "en_PP-OCRv5_mobile_rec",
+      "recognition_english_avg_accuracy": 85.3,
+      "recognition_multilingual": "PP-OCRv5_mobile_rec",
+      "recognition_multilingual_size_mb": 16,
+      "recognition_multilingual_avg_accuracy": 81.29,
+      "per_script_recognition": ["latin", "korean", "cyrillic", "eslav", "arabic", "devanagari", "th", "el", "ta", "te"]
+    },
+    "server": {
+      "detection": "PP-OCRv5_server_det",
+      "detection_size_mb": 84.3,
+      "detection_hmean": 83.8,
+      "recognition": "PP-OCRv5_server_rec",
+      "recognition_size_mb": 81,
+      "recognition_avg_accuracy": 86.38
+    },
+    "vision": {
+      "model": "PaddleOCR-VL",
+      "parameters": "0.9B",
+      "omnidocbench_v1_6": 97.44,
+      "photographed_pages": 94.67
+    }
+  },
+  "app": "https://github.com/SimoesCTT/diodorus-ocr",
+  "support": "amexsimoes@gmail.com"
+}

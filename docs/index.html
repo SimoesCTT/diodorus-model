@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diodorus OCR Model — light-tier weights, Apache 2.0</title>
+<meta name="description" content="The reading models behind Diodorus OCR: 4.7 MB detection, English and multilingual recognition, Apache 2.0.">
+<meta property="og:image" content="cover.png">
+<style>
+:root{--gold:#d4af37;--ink:#0b0b0d;--panel:#141416;--text:#ece5d3;--muted:#b8b09a}
+*{box-sizing:border-box}body{margin:0;background:var(--ink);color:var(--text);font-family:Georgia,serif;line-height:1.6}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px 64px}header{position:relative}
+header img.cover{width:100%;display:block}.hero{position:absolute;inset:auto 0 0 0;padding:24px 20px;background:linear-gradient(transparent,rgba(0,0,0,.88))}
+h1{margin:0;font-size:clamp(34px,6vw,60px);letter-spacing:.12em;color:var(--gold)}
+.tag{font-size:clamp(16px,2.6vw,22px);margin:4px 0 0}h2{color:var(--gold);margin-top:44px}
+table{width:100%;border-collapse:collapse}th,td{padding:8px 10px;border-bottom:1px solid #2c2c30;text-align:left}th{color:var(--gold)}
+pre{background:var(--panel);padding:16px;overflow:auto;border-radius:6px;border:1px solid #2c2c30}
+a{color:var(--gold)}.muted{color:var(--muted);font-size:14px}
+.btn{display:inline-block;background:var(--gold);color:#111;padding:12px 22px;border-radius:4px;text-decoration:none;font-weight:bold;margin:6px 8px 6px 0}
+footer{border-top:1px solid #2c2c30;margin-top:56px;padding-top:20px}img.logo{width:120px;border-radius:18px;float:right;margin:0 0 12px 16px}
+</style></head><body>
+<header><img class="cover" src="cover.png" alt="Golden bust of Diodorus, scroll dissolving into structured tables">
+<div class="hero wrap"><h1>DIODORUS MODEL</h1>
+<p class="tag">The reading models behind Diodorus OCR. Light, offline, Apache 2.0.</p></div></header>
+<main class="wrap">
+<p><img class="logo" src="logo.png" alt="Diodorus logo">
+Diodorus of Sicily gathered the record of the known world into one
+library. These models gather the record of your pages: detection finds
+the text, recognition reads it, and the Diodorus app rebuilds headings,
+paragraphs and tables as Markdown, JSON and CSV — on your own machine.</p>
+<p><a class="btn" href="https://github.com/SimoesCTT/diodorus-model/releases/latest">Download the light-tier weights</a>
+<a class="btn" href="https://simoesctt.github.io/diodorus-ocr/">Get Diodorus OCR</a></p>
+<h2>Model card</h2>
+<table>
+<tr><th></th><th>Light tier (release)</th><th>High-accuracy (Pro)</th><th>Vision engine (Pro)</th></tr>
+<tr><td>Detection</td><td>4.7 MB, 79.0 Hmean</td><td>84.3 MB, 83.8 Hmean</td><td>—</td></tr>
+<tr><td>Recognition</td><td>English 85.3 avg accuracy; multilingual 16 MB, 81.29</td><td>81 MB, 86.38</td><td>0.9B vision-language model</td></tr>
+<tr><td>Benchmark</td><td>Published tables</td><td>Published tables</td><td>97.44 OmniDocBench v1.6</td></tr>
+<tr><td>Licence</td><td>Apache 2.0</td><td>Apache 2.0</td><td>Apache 2.0</td></tr>
+</table>
+<p class="muted">Published figures from the model publisher; sources and
+attribution in the repository. The weights are mirrored unmodified, not
+a retrain. Free demo in the app; Diodorus Pro US$9/month for batch,
+unlimited pages, JSON/CSV, the high-accuracy tier, the vision engine
+and every language. No refunds.</p>
+<h2>Download</h2>
+<pre>curl -LO https://github.com/SimoesCTT/diodorus-model/releases/latest/download/diodorus-light-weights.zip
+unzip diodorus-light-weights.zip</pre>
+<p>Most people should install the app instead and run
+<code>diodorus setup</code>.</p>
+<footer><p>Packaged by Americo Simoes (OLYSSIPO). Support:
+<a href="mailto:amexsimoes@gmail.com">amexsimoes@gmail.com</a></p></footer>
+</main></body></html>
